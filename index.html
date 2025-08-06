@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="assets/style.css">
+    <title>Flashcard</title>
+</head>
+<body>
+    <main>
+        <section id="container">
+            <!-- Os cartões serão gerados aqui pelo JavaScript -->
+        </section>
+    </main>
+    <footer>
+        <p>Projeto desenvolvido pela Alura, sem fins lucrativos</p>
+    </footer>
+    <script>
+        // Função para criar e adicionar cartões
+        function criaCartao(topico, pergunta, resposta) {
+            const container = document.getElementById('container');
+
+            const cartao = document.createElement('article');
+            cartao.className = 'cartao';
+
+            const conteudo = `
+                <div class="cartao__conteudo">
+                    <h3>${topico}</h3>
+                    <div class="cartao__conteudo__pergunta">
+                        <p>${pergunta}</p>
+                    </div>
+                    <div class="cartao__conteudo__resposta">
+                        <p>${resposta}</p>
+                    </div>
+                </div>
+            `;
+
+            cartao.innerHTML = conteudo;
+            container.appendChild(cartao);
+
+            // Adiciona evento de clique para inverter o cartão
+            cartao.addEventListener('click', () => {
+                cartao.classList.toggle('active');
+            });
+        }
+
+        // Criar os cartões com perguntas e respostas
+        criaCartao('Programação', 'O que é Python?', 'O Python é uma linguagem de programação.');
+        criaCartao('Geografia', 'Qual a capital da França?', 'A capital da França é Paris.');
+        criaCartao('Programação', 'O que é uma função?', 'Uma função é um bloco de código que executa alguma tarefa.');
+        criaCartao('Língua Inglesa', 'Como se diz oi em Inglês?', 'Oi em inglês é HI (RAI).');
+        criaCartao('Matemática', 'O que é um número primo?', 'Um número primo é um número natural maior que 1 que não tem divisores positivos além de 1 e ele mesmo.');
+        criaCartao('História', 'Quem foi o primeiro presidente dos EUA?', 'O primeiro presidente dos EUA foi George Washington.');
+        criaCartao('Química', 'O que é a tabela periódica?', 'A tabela periódica é uma tabela que organiza os elementos químicos de acordo com suas propriedades.');
+        criaCartao('Física', 'O que é a lei da gravidade?', 'A lei da gravidade é a força que atrai os corpos para o centro da Terra.');
+        criaCartao('Biologia', 'O que é fotossíntese?', 'Fotossíntese é o processo pelo qual as plantas convertem luz solar em energia.');
+        criaCartao('Literatura', 'Quem escreveu "Dom Casmurro"?', 'Dom Casmurro foi escrito por Machado de Assis.');
+    </script>
+    <script src="assets/style.css"></script>
+</body>
+</html>
